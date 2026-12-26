@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
@@ -20,6 +20,7 @@ button{width:100%;padding:17px;margin:8px 0;border:0;border-radius:18px;font-siz
 .eye{position:absolute;right:8px;top:8px;width:52px;padding:10px;background:#eee;color:#000;border-radius:12px}
 .eyeWrap input{padding-right:70px}
 .link{text-align:center;text-decoration:underline;cursor:pointer;margin:14px;font-size:18px}
+.help{background:rgba(0,0,0,.25);border-radius:16px;padding:14px;margin-top:14px;font-size:16px;line-height:1.7;text-align:left}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .menu button{min-height:92px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);font-size:18px}
 .file{background:rgba(255,255,255,.1);padding:14px;border-radius:16px;margin:10px 0;word-break:break-all}
@@ -32,7 +33,6 @@ details{background:rgba(255,255,255,.1);padding:14px;border-radius:16px;margin:1
 </head>
 <body>
 <div class="wrap">
-
 <div id="authPage">
 <h1>🔐 Juyel Mega Vault</h1>
 <p class="desc">এখানে পাইবা গেম, শেখার জিনিস, ঔষধের তথ্য, ছবি এডিট, ফ্রি AI, কেনাবেচা, ডাক্তার আর হাসপাতাল, পরীক্ষার রেজাল্ট, খবর আর লাইভ স্কোর, চাকরির খবর, ওয়ালপেপার আর রিংটোন, ইসলামিক, ক্যালেন্ডার, টাকার রেট, নাটক, গান, মাহফিল, মুভি, নিজের ভিডিও, কথা বলার অ্যাপ আর নিজের গোপন ফাইল, <b>সব এক জায়গায়!</b></p>
@@ -46,6 +46,11 @@ details{background:rgba(255,255,255,.1);padding:14px;border-radius:16px;margin:1
 <button class="gray" onclick="forgot()">🔑 পাসওয়ার্ড ভুলে গেছি</button>
 <button class="blue" onclick="googleLogin()">Google দিয়া ঢুকো</button>
 <div class="link" onclick="showSignup()">নতুন নি? 🆕 New account খোলো</div>
+<div class="help"><b>ℹ️ কেমনে ঢুকবা?</b><br>
+- আগে account খুলছো নি? তাইলে Gmail আর Password দিয়া <b>Login</b> চাপো<br>
+- নতুন হইলে উপরে <b>New account খোলো</b>-তে চাপ দিয়া নাম, Gmail, Password দাও<br>
+- Password মনে না থাকলে <b>পাসওয়ার্ড ভুলে গেছি</b> চাপো, Gmail-এ লিংক যাইবো<br>
+- ঝামেলা না চাইলে <b>Google দিয়া ঢুকো</b> চাপলেই হইবো</div>
 </div>
 
 <div class="card hide" id="signupBox">
@@ -56,7 +61,13 @@ details{background:rgba(255,255,255,.1);padding:14px;border-radius:16px;margin:1
 <div class="eyeWrap"><input id="signupPass2" type="password" placeholder="🔑 আবার Password লিখো"><button class="eye" onclick="toggleEye('signupPass2')">👁️</button></div>
 <button class="blue" onclick="signup()">🆕 Account খোলো</button>
 <button class="green" onclick="googleLogin()">Google দিয়া account খোলো</button>
-<div class="link" onclick="showLogin()">আগে থাইকা account আছে নি? লগইন করো</div>
+<div class="link" onclick="showLogin()">আগে থাইকা account আছে নি? 👋 লগইন করো</div>
+<div class="help"><b>ℹ️ কেমনে account খুলবা?</b><br>
+- প্রথমে তোমার নাম লিখো<br>
+- তারপর তোমার Gmail লিখো<br>
+- একটা নতুন Password দাও, আবার ওই একই Password লিখো<br>
+- তারপর <b>Account খোলো</b> চাপো, হইয়া গেলে লগইন করো<br>
+- ঝামেলা না চাইলে <b>Google দিয়া account খোলো</b> চাপলেই হইবো</div>
 </div>
 </div>
 
@@ -83,17 +94,16 @@ details{background:rgba(255,255,255,.1);padding:14px;border-radius:16px;margin:1
 </div>
 <div id="fileList">লোড হইতাছে...</div>
 </div>
-
 </div>
+
 <script>
 const SUPABASE_URL = "https://bxcofkuazkktauwyqcda.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aekbB5qtyglqTZdH7PguiA_3EnCVAcG";
 const ADMIN_EMAIL = "j2731961@gmail.com";
 const BUCKET = "public-files";
-
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let user = null, current = null;
-
+let user = null;
+let current = null;
 const sections = [
 {id:"games",name:"🎮 আমার গেম"},
 {id:"learn",name:"📚 শেখা"},
@@ -115,143 +125,236 @@ const sections = [
 {id:"feedback",name:"💬 মতামত",all:true},
 {id:"myfiles",name:"📁 আমার ফাইল",all:true,own:true}
 ];
-const mediaParts=[["natok","🎭 নাটক"],["gan","🎵 গান"],["mahfil","🕌 মাহফিল"],["movie","🎬 মুভি"]];
-const learnTopics=[
-["ইংরেজি শেখা","প্রতিদিন ১০টা নতুন শব্দ শিখো। ছোট ছোট বাক্য বইলা অভ্যাস করো। ভুল হইলেও কথা বলা বন্ধ করবা না।"],
+const mediaParts = [["natok","🎭 নাটক"],["gan","🎵 গান"],["mahfil","🕌 মাহফিল"],["movie","🎬 মুভি"]];
+const learnTopics = [
+["ইংরেজি শেখা","প্রতিদিন ১০টা নতুন শব্দ শিখো। ছোট ছোট বাক্য বইলা অভ্যাস করো।"],
 ["কম্পিউটার শেখা","আগে টাইপিং, তারপর ফাইল বানানো, Word, Excel, তারপর ইন্টারনেট আর ইমেইল।"],
 ["মোবাইল ঠিক করা","আগে Restart, তারপর Storage খালি করা, App Update, তারপর Settings দেখা।"],
 ["গণিত শেখা","যোগ, বিয়োগ, গুণ, ভাগ ভালো কইরা শিখলে বাকি গণিত সহজ হইয়া যায়।"],
-["ব্যবসা শেখা","কিনা দাম, বেচা দাম আর খরচ আলাদা কইরা লিখবা। লাভ হিসাব না কইরা বেচবা না।"]
+["ব্যবসা শেখা","কিনা দাম, বেচা দাম আর খরচ আলাদা কইরা লিখবা।"]
 ];
-
-function toggleEye(id){const e=document.getElementById(id);e.type=e.type==="password"?"text":"password";}
-function showSignup(){loginBox.classList.add("hide");signupBox.classList.remove("hide");}
-function showLogin(){signupBox.classList.add("hide");loginBox.classList.remove("hide");}
-
+function toggleEye(id){
+  const e = document.getElementById(id);
+  e.type = e.type === "password" ? "text" : "password";
+}
+function showSignup(){
+  document.getElementById("loginBox").classList.add("hide");
+  document.getElementById("signupBox").classList.remove("hide");
+}
+function showLogin(){
+  document.getElementById("signupBox").classList.add("hide");
+  document.getElementById("loginBox").classList.remove("hide");
+}
 async function signup(){
- if(!signupEmail.value||!signupPass.value)return alert("Gmail আর Password লিখো");
- if(signupPass.value!==signupPass2.value)return alert("দুইটা Password এক না");
- const {error}=await sb.auth.signUp({email:signupEmail.value,password:signupPass.value,options:{data:[STRIPPED]
- if(error)return alert(error.message);
- alert("Account হইছে। এখন লগইন করো।"); showLogin();
+  const email = document.getElementById("signupEmail").value;
+  const pass = document.getElementById("signupPass").value;
+  const pass2 = document.getElementById("signupPass2").value;
+  if(!email || !pass){ alert("Gmail আর Password লিখো"); return; }
+  if(pass !== pass2){ alert("দুইটা Password এক না"); return; }
+  const result = await sb.auth.signUp({ email: email, password: pass });
+  if(result.error){ alert(result.error.message); return; }
+  alert("Account হইছে। এখন লগইন করো।");
+  showLogin();
 }
 async function login(){
- const {error}=await sb.auth.signInWithPassword({email:loginEmail.value,password:loginPass.value});
- if(error)alert(error.message);
+  const email = document.getElementById("loginEmail").value;
+  const pass = document.getElementById("loginPass").value;
+  const result = await sb.auth.signInWithPassword({ email: email, password: pass });
+  if(result.error){ alert(result.error.message); }
 }
 async function googleLogin(){
- const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
- if(error)alert(error.message);
+  const result = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
+  if(result.error){ alert(result.error.message); }
 }
 async function forgot(){
- if(!loginEmail.value)return alert("আগে Gmail লিখো");
- const {error}=await sb.auth.resetPasswordForEmail(loginEmail.value,{redirectTo:location.href});
- alert(error?error.message:"Gmail-এ লিংক পাঠাইছি");
+  const email = document.getElementById("loginEmail").value;
+  if(!email){ alert("আগে Gmail লিখো"); return; }
+  const result = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href });
+  if(result.error){ alert(result.error.message); } else { alert("Gmail-এ লিংক পাঠাইছি"); }
 }
-async function logout(){await sb.auth.signOut();location.reload();}
-
-sb.auth.onAuthStateChange((_,session)=>{
- user=session?session.user:null;
- if(user){
-  authPage.classList.add("hide");sectionPage.classList.add("hide");homePage.classList.remove("hide");
-  who.innerText="ঢুকছো: "+user.email; renderMenu(); startPresence();
- }else{
-  authPage.classList.remove("hide");homePage.classList.add("hide");sectionPage.classList.add("hide");
- }
+async function logout(){
+  await sb.auth.signOut();
+  location.reload();
+}
+sb.auth.onAuthStateChange(function(event, session){
+  user = session ? session.user : null;
+  if(user){
+    document.getElementById("authPage").classList.add("hide");
+    document.getElementById("sectionPage").classList.add("hide");
+    document.getElementById("homePage").classList.remove("hide");
+    document.getElementById("who").innerText = "ঢুকছো: " + user.email;
+    renderMenu();
+    startPresence();
+  } else {
+    document.getElementById("authPage").classList.remove("hide");
+    document.getElementById("homePage").classList.add("hide");
+    document.getElementById("sectionPage").classList.add("hide");
+  }
 });
-
-let presenceStarted=false;
+let presenceStarted = false;
 function startPresence(){
- if(presenceStarted)return; presenceStarted=true;
- const ch=sb.channel("online-users",{config:{presence:{key:user.id}}});
- ch.on("presence",{event:"sync"},()=>{
-   const count=Object.keys(ch.presenceState()).length;
-   if(user.email===ADMIN_EMAIL){online.classList.remove("hide");online.innerText="🟢 এখন ওয়েবসাইটে "+count+" জন আছে";}
- }).subscribe(async s=>{if(s==="SUBSCRIBED")await ch.track({email:user.email,at:Date.now()});});
+  if(presenceStarted){ return; }
+  presenceStarted = true;
+  const ch = sb.channel("online-users", { config: { presence: { key: user.id } } });
+  ch.on("presence", { event: "sync" }, function(){
+    const count = Object.keys(ch.presenceState()).length;
+    if(user.email === ADMIN_EMAIL){
+      const box = document.getElementById("online");
+      box.classList.remove("hide");
+      box.innerText = "🟢 এখন ওয়েবসাইটে " + count + " জন আছে";
+    }
+  });
+  ch.subscribe(async function(status){
+    if(status === "SUBSCRIBED"){
+      await ch.track({ email: user.email, at: Date.now() });
+    }
+  });
 }
-
 function renderMenu(){
- const q=(search.value||"").toLowerCase();
- menu.innerHTML=sections.filter(s=>s.name.toLowerCase().includes(q))
-  .map(s=>`<button onclick="openSection('${s.id}')">${s.name}</button>`).join("");
+  const q = document.getElementById("search").value.toLowerCase();
+  let html = "";
+  sections.forEach(function(s){
+    if(s.name.toLowerCase().includes(q)){
+      html += '<button onclick="openSection(\'' + s.id + '\')">' + s.name + '</button>';
+    }
+  });
+  document.getElementById("menu").innerHTML = html;
 }
-function folderOf(s){return s.own?s.id+"/"+user.id:s.id;}
-function canUpload(s){return user.email===ADMIN_EMAIL||!!s.all;}
-
+function folderOf(s){
+  return s.own ? s.id + "/" + user.id : s.id;
+}
+function canUpload(s){
+  return user.email === ADMIN_EMAIL || s.all === true;
+}
 function openSection(id){
- current=sections.find(s=>s.id===id);
- homePage.classList.add("hide");sectionPage.classList.remove("hide");
- secTitle.innerText=current.name; extra.innerHTML="";
- uploadBox.classList.toggle("hide",!canUpload(current));
-
- if(id==="media"){
-   extra.innerHTML=mediaParts.map(p=>`<button class="purple" onclick="openMedia('${p[0]}','${p[1]}')">${p[1]}</button>`).join("");
-   fileList.innerHTML="উপরে একটা বাছো 👆"; uploadBox.classList.add("hide"); return;
- }
- if(id==="learn")extra.innerHTML=learnTopics.map(t=>`<details><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("");
- if(id==="medicine")extra.innerHTML=`<div class="card"><input id="medName" placeholder="ঔষধের নাম লিখো"><button class="green" onclick="window.open('https://www.google.com/search?q='+encodeURIComponent(document.getElementById('medName').value+' ঔষধ কিসের কাজে লাগে'))">খুঁজো</button></div>`;
- if(id==="result")extra.innerHTML=`<button class="blue" onclick="window.open('https://www.educationboardresults.gov.bd/')">SSC / HSC রেজাল্ট দেখো</button>`;
- if(id==="rate")extra.innerHTML=`<button class="orange" onclick="window.open('https://www.google.com/search?q='+encodeURIComponent('আজকে ডলার রিয়াল সোনার দাম বাংলাদেশ'))">আজকের ডলার, রিয়াল, সোনার দাম</button>`;
- if(id==="calendar")extra.innerHTML=`<div class="card"><h3>আজকে: ${new Date().toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h3></div>`;
- if(id==="islamic")loadPrayer();
- if(id==="feedback")extra.innerHTML=`<div class="card"><textarea id="fbText" placeholder="তোমার মতামত লিখো"></textarea><button class="green" onclick="sendFeedback()">মতামত পাঠাও</button></div>`;
- loadFiles(folderOf(current));
+  current = sections.find(function(s){ return s.id === id; });
+  document.getElementById("homePage").classList.add("hide");
+  document.getElementById("sectionPage").classList.remove("hide");
+  document.getElementById("secTitle").innerText = current.name;
+  document.getElementById("extra").innerHTML = "";
+  document.getElementById("uploadBox").classList.toggle("hide", !canUpload(current));
+  if(id === "media"){
+    let html = "";
+    mediaParts.forEach(function(p){
+      html += '<button class="purple" onclick="openMedia(\'' + p[0] + '\',\'' + p[1] + '\')">' + p[1] + '</button>';
+    });
+    document.getElementById("extra").innerHTML = html;
+    document.getElementById("fileList").innerHTML = "উপরে একটা বাছো 👆";
+    document.getElementById("uploadBox").classList.add("hide");
+    return;
+  }
+  if(id === "learn"){
+    let html = "";
+    learnTopics.forEach(function(t){
+      html += "<details><summary>" + t[0] + "</summary><p>" + t[1] + "</p></details>";
+    });
+    document.getElementById("extra").innerHTML = html;
+  }
+  if(id === "medicine"){
+    document.getElementById("extra").innerHTML = '<div class="card"><input id="medName" placeholder="ঔষধের নাম লিখো"><button class="green" onclick="searchMedicine()">খুঁজো</button></div>';
+  }
+  if(id === "result"){
+    document.getElementById("extra").innerHTML = '<button class="blue" onclick="window.open(\'https://www.educationboardresults.gov.bd/\')">SSC / HSC রেজাল্ট দেখো</button>';
+  }
+  if(id === "rate"){
+    document.getElementById("extra").innerHTML = '<button class="orange" onclick="searchRate()">আজকের ডলার, রিয়াল, সোনার দাম</button>';
+  }
+  if(id === "calendar"){
+    document.getElementById("extra").innerHTML = '<div class="card"><h3>আজকে: ' + new Date().toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) + '</h3></div>';
+  }
+  if(id === "islamic"){ loadPrayer(); }
+  if(id === "feedback"){
+    document.getElementById("extra").innerHTML = '<div class="card"><textarea id="fbText" placeholder="তোমার মতামত লিখো"></textarea><button class="green" onclick="sendFeedback()">মতামত পাঠাও</button></div>';
+  }
+  loadFiles(folderOf(current));
 }
-function openMedia(part,title){
- current={id:"media/"+part,name:title,all:false};
- secTitle.innerText=title; extra.innerHTML="";
- uploadBox.classList.toggle("hide",user.email!==ADMIN_EMAIL);
- loadFiles(current.id);
+function searchMedicine(){
+  const name = document.getElementById("medName").value;
+  window.open("https://www.google.com/search?q=" + encodeURIComponent(name + " ঔষধ কিসের কাজে লাগে"));
+}
+function searchRate(){
+  window.open("https://www.google.com/search?q=" + encodeURIComponent("আজকে ডলার রিয়াল সোনার দাম বাংলাদেশ"));
+}
+function openMedia(part, title){
+  current = { id: "media/" + part, name: title, all: false };
+  document.getElementById("secTitle").innerText = title;
+  document.getElementById("extra").innerHTML = "";
+  document.getElementById("uploadBox").classList.toggle("hide", user.email !== ADMIN_EMAIL);
+  loadFiles(current.id);
 }
 async function loadPrayer(){
- extra.innerHTML="<div class='card'>নামাজের সময় লোড হইতাছে...</div>";
- try{
-  const r=await fetch("https://api.aladhan.com/v1/timingsByCity?city=Dhaka&country=Bangladesh&method=1");
-  const t=(await r.json()).data.timings;
-  extra.innerHTML=`<div class="card"><h3>🕌 আজকের নামাজের সময় (ঢাকা)</h3><p>ফজর: ${t.Fajr}<br>যোহর: ${t.Dhuhr}<br>আসর: ${t.Asr}<br>মাগরিব: ${t.Maghrib}<br>এশা: ${t.Isha}</p></div>`;
- }catch(e){extra.innerHTML="<div class='card'>নামাজের সময় আনা গেলো না</div>";}
+  document.getElementById("extra").innerHTML = "<div class='card'>নামাজের সময় লোড হইতাছে...</div>";
+  try{
+    const r = await fetch("https://api.aladhan.com/v1/timingsByCity?city=Dhaka&country=Bangladesh&method=1");
+    const data = await r.json();
+    const t = data.data.timings;
+    document.getElementById("extra").innerHTML = "<div class='card'><h3>🕌 আজকের নামাজের সময় (ঢাকা)</h3><p>ফজর: " + t.Fajr + "<br>যোহর: " + t.Dhuhr + "<br>আসর: " + t.Asr + "<br>মাগরিব: " + t.Maghrib + "<br>এশা: " + t.Isha + "</p></div>";
+  }catch(e){
+    document.getElementById("extra").innerHTML = "<div class='card'>নামাজের সময় আনা গেলো না</div>";
+  }
 }
 async function sendFeedback(){
- const box=document.getElementById("fbText");
- if(!box.value)return alert("মতামত লিখো");
- const blob=new Blob([user.email+"\n"+box.value],{type:"text/plain"});
- const {error}=await sb.storage.from(BUCKET).upload("feedback/"+Date.now()+".txt",blob);
- if(error)return alert(error.message);
- alert("মতামত পাঠানো হইছে ✅"); box.value=""; loadFiles("feedback");
+  const box = document.getElementById("fbText");
+  if(!box.value){ alert("মতামত লিখো"); return; }
+  const blob = new Blob([user.email + "\n" + box.value], { type: "text/plain" });
+  const result = await sb.storage.from(BUCKET).upload("feedback/" + Date.now() + ".txt", blob);
+  if(result.error){ alert(result.error.message); return; }
+  alert("মতামত পাঠানো হইছে ✅");
+  box.value = "";
+  loadFiles("feedback");
 }
 async function uploadFile(){
- const f=fileInput.files[0]; if(!f)return alert("আগে ফাইল বাছো");
- const title=(fileTitle.value||"file").replace(/[^\w\u0980-\u09FF .-]/g,"").trim()||"file";
- const ext=f.name.includes(".")?f.name.split(".").pop():"";
- const path=folderOf(current)+"/"+Date.now()+"_"+title+(ext?"."+ext:"");
- const {error}=await sb.storage.from(BUCKET).upload(path,f);
- if(error)return alert(error.message);
- alert("Upload হইছে ✅"); fileTitle.value=""; fileInput.value=""; loadFiles(folderOf(current));
+  const input = document.getElementById("fileInput");
+  const f = input.files[0];
+  if(!f){ alert("আগে ফাইল বাছো"); return; }
+  let title = document.getElementById("fileTitle").value || "file";
+  title = title.replace(/[^\w\u0980-\u09FF .-]/g, "").trim() || "file";
+  const ext = f.name.includes(".") ? f.name.split(".").pop() : "";
+  const path = folderOf(current) + "/" + Date.now() + "_" + title + (ext ? "." + ext : "");
+  const result = await sb.storage.from(BUCKET).upload(path, f);
+  if(result.error){ alert(result.error.message); return; }
+  alert("Upload হইছে ✅");
+  document.getElementById("fileTitle").value = "";
+  input.value = "";
+  loadFiles(folderOf(current));
 }
 async function loadFiles(folder){
- fileList.innerHTML="লোড হইতাছে...";
- const {data,error}=await sb.storage.from(BUCKET).list(folder,{limit:200,sortBy:{column:"created_at",order:"desc"}});
- if(error)return fileList.innerHTML=error.message;
- const files=(data||[]).filter(x=>x.id);
- if(!files.length)return fileList.innerHTML="<div class='card'>এখনো কিছু নাই।</div>";
- fileList.innerHTML=files.map(x=>{
-   const path=folder+"/"+x.name;
-   const url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-   const low=x.name.toLowerCase();
-   let preview="";
-   if(/\.(mp4|webm|mov)$/.test(low))preview=`<video controls src="${url}"></video>`;
-   else if(/\.(jpg|jpeg|png|gif|webp)$/.test(low))preview=`<img class="preview" src="${url}">`;
-   else if(/\.(mp3|wav|ogg)$/.test(low))preview=`<audio controls style="width:100%" src="${url}"></audio>`;
-   const del=(user.email===ADMIN_EMAIL||current.all)?`<button class="red" data-path="${path}" onclick="deleteFile(this.dataset.path)">মুইছা ফেলো</button>`:"";
-   return `<div class="file"><b>${x.name}</b>${preview}<br><a href="${url}" download target="_blank">⬇️ Download</a>${del}</div>`;
- }).join("");
+  const list = document.getElementById("fileList");
+  list.innerHTML = "লোড হইতাছে...";
+  const result = await sb.storage.from(BUCKET).list(folder, { limit: 200, sortBy: { column: "created_at", order: "desc" } });
+  if(result.error){ list.innerHTML = result.error.message; return; }
+  const files = (result.data || []).filter(function(x){ return x.id; });
+  if(files.length === 0){ list.innerHTML = "<div class='card'>এখনো কিছু নাই।</div>"; return; }
+  let html = "";
+  files.forEach(function(x){
+    const path = folder + "/" + x.name;
+    const url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    const low = x.name.toLowerCase();
+    let preview = "";
+    if(low.endsWith(".mp4") || low.endsWith(".webm") || low.endsWith(".mov")){
+      preview = '<video controls src="' + url + '"></video>';
+    } else if(low.endsWith(".jpg") || low.endsWith(".jpeg") || low.endsWith(".png") || low.endsWith(".gif") || low.endsWith(".webp")){
+      preview = '<img class="preview" src="' + url + '">';
+    } else if(low.endsWith(".mp3") || low.endsWith(".wav") || low.endsWith(".ogg")){
+      preview = '<audio controls style="width:100%" src="' + url + '"></audio>';
+    }
+    let del = "";
+    if(user.email === ADMIN_EMAIL || current.all){
+      del = '<button class="red" data-path="' + path + '" onclick="deleteFile(this.dataset.path)">মুইছা ফেলো</button>';
+    }
+    html += '<div class="file"><b>' + x.name + '</b>' + preview + '<br><a href="' + url + '" download target="_blank">⬇️ Download</a>' + del + '</div>';
+  });
+  list.innerHTML = html;
 }
 async function deleteFile(path){
- if(!confirm("মুইছা ফেলবা?"))return;
- const {error}=await sb.storage.from(BUCKET).remove([path]);
- if(error)alert(error.message); else loadFiles(folderOf(current));
+  if(!confirm("মুইছা ফেলবা?")){ return; }
+  const result = await sb.storage.from(BUCKET).remove([path]);
+  if(result.error){ alert(result.error.message); } else { loadFiles(folderOf(current)); }
 }
-function backHome(){sectionPage.classList.add("hide");homePage.classList.remove("hide");}
+function backHome(){
+  document.getElementById("sectionPage").classList.add("hide");
+  document.getElementById("homePage").classList.remove("hide");
+}
 </script>
 </body>
 </html>
