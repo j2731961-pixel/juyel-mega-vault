@@ -330,5 +330,55 @@ document.getElementById("homePage").classList.remove("hide");
 
 start();
 </script>
+  <script>
+var LINKS={
+"ফ্রি AI":[["🪄 Photopea - ছবি এডিট","https://www.photopea.com"],["🔊 TTSMaker - লেখা দিলে ভয়েস","https://ttsmaker.com"],["🎨 Pollinations - লেখা দিলে ছবি","https://pollinations.ai"],["✏️ Excalidraw - ছবি আঁকা","https://excalidraw.com"],["📚 উইকিপিডিয়া","https://bn.wikipedia.org"]],
+"কেনাবেচা":[["🛒 Bikroy - পুরান জিনিস কেনাবেচা","https://bikroy.com"]],
+"ডাক্তার":[["🏥 স্বাস্থ্য অধিদপ্তর","https://dghs.gov.bd"],["👨‍⚕️ Doctorola - ডাক্তার খোঁজা","https://www.doctorola.com"]],
+"পরীক্ষার":[["📄 বোর্ড রেজাল্ট","https://eboardresults.com"],["📄 শিক্ষা বোর্ড রেজাল্ট","https://www.educationboardresults.gov.bd"]],
+"খবর":[["📰 যুগান্তর - খবর","https://www.jugantor.com"],["🌦️ আবহাওয়া","https://www.windy.com"]],
+"চাকরির":[["💼 সরকারি চাকরি","https://alljobs.teletalk.com.bd"]],
+"ওয়ালপেপার":[["🖼️ ওয়ালপেপার ছবি","https://picsum.photos"]],
+"ইসলামিক":[["📖 কুরআন বাংলা","https://quran.com/bn"],["📚 হাদিস","https://www.hadithbd.com"]],
+"ক্যালেন্ডার":[["🗺️ ম্যাপ","https://www.openstreetmap.org/export/embed.html"]],
+"টাকার রে":[["🥇 সোনার দাম","https://www.bajus.org/gold-price"],["🏦 বাংলাদেশ ব্যাংক - টাকার রেট","https://www.bb.org.bd"]],
+"নাটক":[["🎭 বাংলা নাটক","https://www.youtube-nocookie.com/embed?listType=search&list=বাংলা+নাটক"],["🎵 বাংলা গান","https://www.youtube-nocookie.com/embed?listType=search&list=বাংলা+গান"],["🕌 ওয়াজ মাহফিল","https://www.youtube-nocookie.com/embed?listType=search&list=ওয়াজ+মাহফিল"],["🎬 বাংলা মুভি","https://www.youtube-nocookie.com/embed?listType=search&list=বাংলা+মুভি"]],
+"কথা বলার":[["💬 আমাদের চ্যাটরুম","https://tlk.io/amader-website-chat"]]
+};
+var cur="",shown="";
+function openIn(u){
+var old=document.getElementById("viewer");if(old)old.remove();
+var d=document.createElement("div");d.id="viewer";
+d.innerHTML="<button onclick=\"document.getElementById('viewer').remove()\">❌ বন্ধ করো</button><iframe src='"+u+"' style='width:100%;height:520px;border:0;margin-top:8px' allowfullscreen></iframe>";
+var b=document.getElementById("sectionPage");
+b.insertBefore(d,b.firstChild);window.scrollTo(0,0);
+}
+function sendFB(){
+var s=document.getElementById("fbStar").value;
+var n=document.getElementById("fbName").value;
+var m=document.getElementById("fbMsg").value;
+if(!m){alert("আগে মতামত লেখো");return;}
+window.open("https://wa.me/8801626543186?text="+encodeURIComponent("⭐ রেটিং: "+s+"\nনাম: "+n+"\nমতামত: "+m),"_blank");
+}
+document.addEventListener("click",function(e){
+var t=e.target.innerText||"";
+if(t.includes("মতামত"))cur="মতামত";
+for(var k in LINKS){if(t.includes(k))cur=k;}
+});
+setInterval(function(){
+var b=document.getElementById("sectionPage");
+if(!b||!cur||cur==shown)return;
+shown=cur;
+var old=b.querySelector(".alllinks");if(old)old.remove();
+var f=document.getElementById("fbForm");if(f)f.remove();
+if(cur=="মতামত"){
+b.innerHTML+="<div class='alllinks' id='fbForm'><b>💬 তোমার মতামত দেও</b><br><br><select id='fbStar' style='width:100%;padding:10px'><option>⭐⭐⭐⭐⭐ খুব ভালো</option><option>⭐⭐⭐⭐ ভালো</option><option>⭐⭐⭐ মোটামুটি</option><option>⭐⭐ খারাপ</option><option>⭐ খুব খারাপ</option></select><br><br><input id='fbName' placeholder='তোমার নাম' style='width:100%;padding:10px;box-sizing:border-box'><br><br><textarea id='fbMsg' placeholder='মতামত লেখো' rows='4' style='width:100%;padding:10px;box-sizing:border-box'></textarea><br><br><button onclick='sendFB()' style='width:100%;padding:12px;background:#25D366;color:#fff;border:0;border-radius:10px'>💬 WhatsApp-এ পাঠাও</button></div>";
+return;
+}
+var h="<div class='alllinks'><b>🔗 লিংক</b><br>";
+LINKS[cur].forEach(function(x){h+="<a href='#' onclick=\"openIn('"+x[1]+"');return false\">👉 "+x[0]+"</a><br>";});
+b.innerHTML+=h+"</div>";
+},800);
+</script>
 </body>
 </html>
