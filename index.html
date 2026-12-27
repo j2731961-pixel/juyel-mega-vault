@@ -192,7 +192,7 @@ const box = document.getElementById("extra");
 if(current.id === "learn"){
 box.innerHTML = learnTopics.map(function(x){
 return "<div class='card'><b>" + x[0] + "</b><p>" + x[1] + "</p></div>";
-}).join("");
+}).join("");box.innerHTML += "<div class='card'><b>💼 ফ্রিল্যান্সিং শেখা ভিডিও</b><br><a href='https://www.youtube.com/results?search_query=%22ফ্রিল্যান্সিং+শেখা%22' target='_blank'>▶️ ভিডিও দেখো</a></div><div class='card'><b>🛡️ ইথিক্যাল হ্যাকিং ভিডিও</b><br><a href='https://www.youtube.com/results?search_query=ethical+hacking+bangla+beginner+class+1+networking+HackToLive' target='_blank'>▶️ ভিডিও দেখো</a></div>";
 }
 else if(current.id === "medicine"){
 box.innerHTML = "<div class='card'><input id='medQ' placeholder='ঔষধের নাম লিখো'><button class='green' onclick='searchMed()'>খুঁজো</button><p id='medR'></p></div>";
