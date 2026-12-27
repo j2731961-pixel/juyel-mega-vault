@@ -193,6 +193,7 @@ if(current.id === "learn"){
 box.innerHTML = learnTopics.map(function(x){
 return "<div class='card'><b>" + x[0] + "</b><p>" + x[1] + "</p></div>";
 }).join("");box.innerHTML += "<div class='card'><b>💼 ফ্রিল্যান্সিং শেখা ভিডিও</b><br><a href='https://www.youtube.com/results?search_query=%22ফ্রিল্যান্সিং+শেখা%22' target='_blank'>▶️ ভিডিও দেখো</a></div><div class='card'><b>🛡️ ইথিক্যাল হ্যাকিং ভিডিও</b><br><a href='https://www.youtube.com/results?search_query=ethical+hacking+bangla+beginner+class+1+networking+HackToLive' target='_blank'>▶️ ভিডিও দেখো</a></div>";
+box.innerHTML += "<div class='card'><b>📝 ফ্রিল্যান্সিং শেখা</b><p>১. একটা কাজ বাছো: ডিজাইন, লেখা, বা ভিডিও এডিট।<br>২. ৭ দিন শিখো, প্রতিদিন ১ ঘণ্টা।<br>৩. ৩টা নমুনা কাজ বানাও।<br>৪. Fiverr-এ অ্যাকাউন্ট খুইলা Gig দাও।<br>৫. ছোট কাজ দিয়া শুরু করো, রিভিউ জমাও।</p></div><div class='card'><b>📝 ইথিক্যাল হ্যাকিং শেখা</b><p>১. আগে কম্পিউটার আর ইন্টারনেট কেমনে চলে শিখো।<br>২. Networking শিখো: IP, Wi-Fi, Website কেমনে কাজ করে।<br>৩. Linux শিখো।<br>৪. TryHackMe-তে ফ্রি প্র্যাকটিস করো।<br>৫. নিজের বা অনুমতি আছে এমন জায়গায়ই পরীক্ষা করবা, অন্যের ক্ষতি করা যাইবো না।</p></div>";
 }
 else if(current.id === "medicine"){
 box.innerHTML = "<div class='card'><input id='medQ' placeholder='ঔষধের নাম লিখো'><button class='green' onclick='searchMed()'>খুঁজো</button><p id='medR'></p></div>";
