@@ -412,5 +412,9 @@ setInterval(()=>{if(document.getElementById("pk"))return;let t=[...document.quer
   <script>
 setInterval(()=>{let b=document.body.innerText,cal=b.includes("ক্যালেন্ডার আর");document.querySelectorAll("a").forEach(a=>{let t=a.textContent;if(t.includes("স্বাস্থ্য অধিদপ্তর"))a.href="https://dghs.gov.bd";if(t.includes("Doctorola"))a.href="https://doctorola.com";if(t.includes("যুগান্তর"))a.href="https://www.jugantor.com";if(t.includes("আবহাওয়া")){a.href="https://www.bmd.gov.bd";if(b.includes("খবর আর লাইভ")&&!document.getElementById("liveScore")){let p=document.createElement("p");p.id="liveScore";p.innerHTML="👉 🏏 <a href='https://www.cricbuzz.com' target='_blank'>লাইভ স্কোর - ক্রিকেট</a><br>👉 ⚽ <a href='https://www.livescore.com' target='_blank'>লাইভ স্কোর - ফুটবল</a>";(a.closest("p")||a).after(p)}}if(cal&&t.includes("ম্যাপ")){a.textContent="👉 📅 সরকারি ছুটির তালিকা";a.href="https://mopa.gov.bd"}})},800);
 </script>
+  <script>
+setInterval(()=>{let i=document.querySelector("input[placeholder*='ঔষধের নাম']");if(!i||!i.offsetParent)return;let f=[...document.querySelectorAll("input[type=file]")].find(x=>x.offsetParent);if(f){let c=f;while(c.parentElement&&c.parentElement!=document.body&&!c.parentElement.textContent.includes("এখনো কিছু নাই")&&!c.parentElement.textContent.includes("খুঁজো"))c=c.parentElement;c.style.display="none"}},800);
+document.addEventListener("click",e=>{let b=e.target.closest("button");let i=document.querySelector("input[placeholder*='ঔষধের নাম']");if(b&&i&&b.textContent.trim()=="খুঁজো"&&i.value.trim()){e.preventDefault();e.stopPropagation();window.open("https://medex.com.bd/search?search="+encodeURIComponent(i.value.trim()),"_blank")}},true);
+</script>
 </body>
 </html>
