@@ -581,35 +581,7 @@ g=g.parentElement;
 }
 }
 }
-function fixGuest(){
-var google=null,guest=null;
-document.querySelectorAll("button").forEach(function(b){
-if(b.textContent.includes("Google"))google=b;
-if(b.textContent.includes("অতিথি")&&b.id!=="myGuestBtn")guest=b;
-});
-if(!google||google.offsetParent===null)return;
-if(guest){
-showEl(guest);
-if(guest.previousElementSibling!==google)google.after(guest);
-guest.style.setProperty("display","block","important");
-guest.style.setProperty("width","100%","important");
-guest.style.setProperty("margin-top","14px","important");
-var mine=document.getElementById("myGuestBtn");
-if(mine)mine.remove();
-return;
-}
-var gb=document.getElementById("myGuestBtn");
-if(!gb){
-gb=document.createElement("button");
-gb.id="myGuestBtn";
-gb.textContent="👤 অতিথি হিসেবে ঢুকো";
-gb.style.cssText="display:block;width:100%;margin-top:14px;padding:18px;font-size:20px;font-weight:bold;color:#fff;background:#16a34a;border:none;border-radius:16px;cursor:pointer";
-google.after(gb);
-}
-gb.onclick=guestClick2;
-}
-fixGuest();
-setInterval(fixGuest,700);
+
 })();
 </script>
   <script>
