@@ -938,5 +938,22 @@ el=el.parentElement;
 }
 },700);
 </script>
+  <script>
+setInterval(function(){
+document.querySelectorAll("button").forEach(function(b){
+var t=b.textContent;
+if(t.includes("পিছনে যাও")){
+if(b.parentElement!==document.body)document.body.appendChild(b);
+var sec=document.getElementById("sectionPage");
+var show=sec&&sec.style.display!=="none";
+b.style.cssText="position:fixed;left:12px;top:12px;z-index:99997;padding:12px 20px;font-size:17px;font-weight:bold;color:#fff;background:#7c3aed;border:none;border-radius:14px;display:"+(show?"block":"none");
+}
+});
+document.querySelectorAll("button,div").forEach(function(el){
+var s=getComputedStyle(el),r=el.getBoundingClientRect();
+if(s.position==="fixed"&&r.left<40&&r.bottom>innerHeight-90&&el.textContent.trim().length<=3&&!el.textContent.includes("🔄"))el.remove();
+});
+},500);
+</script>
 </body>
 </html>
