@@ -578,5 +578,50 @@ if(t<2&&!over&&!win){x.fillStyle="#0009";x.fillRect(c.width/2-130,c.height/2-46,
 if(over||win){x.fillStyle="#000b";x.fillRect(0,0,c.width,c.height);x.textAlign="center";x.font="bold 50px sans-serif";x.fillStyle=win?"#facc15":"#ef4444";x.fillText(win?(mode=="vs"?"🏆 তোমার টিম জিতছে!":"🏆 BOOYAH!"):"💀 শেষ!",c.width/2,c.height/2-30);x.font="bold 25px sans-serif";x.fillStyle="#fff";x.fillText("তুমি মারছো: "+p.kills+" জন",c.width/2,c.height/2+14)}}}
 raf=requestAnimationFrame(loop)};
 </script>
+  <script>
+(function(){
+function fixApp(){
+document.querySelectorAll("div,section,p").forEach(function(el){
+var txt=el.textContent||"";
+if(txt.includes("এখানে পাইবা")&&txt.includes("সব এক জায়গায়")&&txt.length<700){
+el.style.display="none";
+}
+});
+var btn=window.__gameBtn;
+if(!btn||!document.contains(btn)){
+btn=null;
+document.querySelectorAll("button").forEach(function(b){
+if(b.textContent.includes("ব্যাটল রয়্যাল কাস্টম"))btn=b;
+});
+if(btn)window.__gameBtn=btn;
+}
+if(!btn)return;
+var place=null;
+document.querySelectorAll("div,section,p").forEach(function(el){
+var txt=(el.textContent||"").trim();
+if(txt==="এখনো কিছু নাই।"||txt==="এখনো কিছু নাই"){
+if(!place||el.textContent.length<place.textContent.length)place=el;
+}
+});
+if(place){
+var box=place.parentElement||place;
+place.style.display="none";
+if(btn.parentElement!==box)box.appendChild(btn);
+btn.style.setProperty("position","static","important");
+btn.style.setProperty("display","block","important");
+btn.style.setProperty("width","100%","important");
+btn.style.setProperty("max-width","100%","important");
+btn.style.setProperty("margin","6px 0","important");
+btn.style.setProperty("padding","18px 14px","important");
+btn.style.setProperty("font-size","20px","important");
+btn.style.setProperty("border-radius","16px","important");
+}else if(btn.parentElement===document.body){
+btn.style.setProperty("display","none","important");
+}
+}
+fixApp();
+setInterval(fixApp,700);
+})();
+</script>
 </body>
 </html>
