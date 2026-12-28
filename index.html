@@ -881,5 +881,29 @@ scrollTo(0,0);
 };
 },700);
 </script>
+  <script>
+(function(){
+var dl=document.createElement("button");
+dl.textContent="📥";
+dl.style.cssText="position:fixed;left:10px;bottom:10px;z-index:99998;width:52px;height:52px;font-size:22px;background:#7c3aed;border:2px solid #facc15;border-radius:50%;opacity:.45";
+dl.onclick=function(){alert("উপরে ⋮ চাপ দিয়া 'Add to Home screen' চাপ দেও, তাইলেই ফোনে অ্যাপ বসবো")};
+document.body.appendChild(dl);
+var rot=document.createElement("button");
+rot.textContent="🔄";
+rot.style.cssText="position:fixed;left:10px;top:70px;z-index:99998;width:52px;height:52px;font-size:22px;background:#0284c7;border:2px solid #fff;border-radius:50%;opacity:.45;display:none";
+rot.onclick=async function(){
+try{
+await document.documentElement.requestFullscreen();
+await screen.orientation.lock("landscape");
+}catch(e){alert("ফোনটা হাতে ঘুরাইয়া আড়াআড়ি করো")}
+};
+document.body.appendChild(rot);
+setInterval(function(){
+var c=[...document.querySelectorAll("canvas")].find(v=>v.offsetParent);
+rot.style.display=c?"block":"none";
+dl.style.display=c?"none":"block";
+},700);
+})();
+</script>
 </body>
 </html>
