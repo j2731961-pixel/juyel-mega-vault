@@ -623,5 +623,68 @@ fixApp();
 setInterval(fixApp,700);
 })();
 </script>
+  <script>
+for(var i=1;i<10000;i++)clearInterval(i);
+(function(){
+function fixApp(){
+document.querySelectorAll("div,section,p").forEach(function(el){
+var txt=el.textContent||"";
+if(el.style.display==="none"&&el.querySelector("button")&&txt.includes("এখানে পাইবা")&&!txt.includes("ব্যাটল রয়্যাল কাস্টম")){
+el.style.display="";
+}
+});
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var node,bad=[];
+while(node=walker.nextNode()){
+if(node.textContent.trim()==="d")bad.push(node);
+}
+bad.forEach(function(n){n.textContent=""});
+var boxes=[];
+document.querySelectorAll("div,section,p").forEach(function(el){
+var txt=el.textContent||"";
+if(txt.includes("এখানে পাইবা")&&txt.includes("সব এক জায়গায়")&&txt.length<700&&!el.querySelector("button")){
+boxes.push(el);
+}
+});
+boxes.sort(function(a,b){return b.textContent.length-a.textContent.length});
+if(boxes[0])boxes[0].style.display="none";
+var btn=window.__gameBtn;
+if(!btn){
+document.querySelectorAll("button").forEach(function(b){
+if(b.textContent.includes("ব্যাটল রয়্যাল কাস্টম"))btn=b;
+});
+if(btn)window.__gameBtn=btn;
+}
+if(!btn)return;
+var place=null;
+document.querySelectorAll("div,section,p").forEach(function(el){
+var txt=(el.textContent||"").trim();
+if(txt==="এখনো কিছু নাই।"||txt==="এখনো কিছু নাই"){
+if(!place||el.textContent.length<place.textContent.length)place=el;
+}
+});
+if(place){
+var box=place.parentElement||place;
+place.style.display="none";
+if(btn.parentElement!==box)box.appendChild(btn);
+btn.style.setProperty("position","static","important");
+btn.style.setProperty("display","block","important");
+btn.style.setProperty("width","100%","important");
+btn.style.setProperty("max-width","100%","important");
+btn.style.setProperty("margin","6px 0","important");
+btn.style.setProperty("padding","18px 14px","important");
+btn.style.setProperty("font-size","20px","important");
+btn.style.setProperty("border-radius","16px","important");
+}else{
+if(!document.contains(btn))document.body.appendChild(btn);
+if(btn.parentElement===document.body){
+btn.style.setProperty("display","none","important");
+}
+}
+}
+fixApp();
+setInterval(fixApp,700);
+})();
+</script>
 </body>
 </html>
