@@ -859,5 +859,27 @@ fixGuest();
 setInterval(fixGuest,700);
 })();
 </script>
+  <script>
+setInterval(function(){
+var g=document.getElementById("myGuestBtn")||document.getElementById("guestBtn");
+if(!g){
+var b=[...document.querySelectorAll("button")].find(x=>x.textContent.includes("Google"));
+if(!b||!b.offsetParent)return;
+g=document.createElement("button");
+g.id="myGuestBtn";
+g.textContent="👤 অতিথি হিসেবে ঢুকো";
+g.style.cssText="display:block;width:100%;margin-top:14px;padding:18px;font-size:20px;font-weight:bold;color:#fff;background:#16a34a;border:none;border-radius:16px";
+b.after(g);
+}
+g.onclick=function(){
+loginPage.style.display="none";
+sectionPage.style.display="none";
+homePage.classList.remove("hidden");
+homePage.style.display="block";
+if(who&&!who.textContent.trim())who.textContent="👤 অতিথি";
+scrollTo(0,0);
+};
+},700);
+</script>
 </body>
 </html>
