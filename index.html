@@ -639,3 +639,20 @@ scrollTo(0,0);
 </script>
 </body>
 </html>
+<script>
+setInterval(function(){
+document.querySelectorAll("button").forEach(function(e){
+if(e.textContent.indexOf("👋")>-1)e.remove();
+});
+var g=document.getElementById("myGuestBtn");
+if(g)g.onclick=function(){
+var l=document.getElementById("loginPage");
+var s=document.getElementById("sectionPage");
+var h=document.getElementById("homePage");
+if(l)l.style.display="none";
+if(s)s.style.display="none";
+if(h){h.classList.remove("hidden");h.style.display="block";}
+scrollTo(0,0);
+};
+},700);
+</script>
