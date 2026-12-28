@@ -686,5 +686,60 @@ fixApp();
 setInterval(fixApp,700);
 })();
 </script>
+  <script>
+(function(){
+function guestClick(){
+var guest=null,google=null,home=null;
+document.querySelectorAll("button").forEach(function(b){
+if(b.textContent.includes("অতিথি")&&b.id!=="myGuestBtn")guest=b;
+if(b.textContent.includes("Google"))google=b;
+});
+if(guest){guest.click();return}
+document.querySelectorAll("div,section").forEach(function(el){
+var txt=el.textContent||"";
+if(txt.includes("আমার গেম")&&txt.includes("Upload")){
+if(!home||txt.length<home.textContent.length)home=el;
+}
+});
+if(home){
+var el=home;
+while(el&&el!==document.body){el.style.display="block";el=el.parentElement}
+}
+if(google){
+var g=google;
+while(g&&g!==document.body&&!(home&&g.contains(home))){
+g.style.display="none";
+g=g.parentElement;
+}
+}
+}
+function addGuest(){
+var google=null,guest=null;
+document.querySelectorAll("button").forEach(function(b){
+if(b.textContent.includes("Google"))google=b;
+if(b.textContent.includes("অতিথি")&&b.id!=="myGuestBtn")guest=b;
+});
+if(!google||google.offsetParent===null)return;
+if(guest){
+if(guest.previousElementSibling!==google)google.after(guest);
+guest.style.setProperty("display","block","important");
+guest.style.setProperty("width","100%","important");
+guest.style.setProperty("margin-top","14px","important");
+var mine=document.getElementById("myGuestBtn");
+if(mine)mine.remove();
+return;
+}
+if(document.getElementById("myGuestBtn"))return;
+var gb=document.createElement("button");
+gb.id="myGuestBtn";
+gb.textContent="👤 অতিথি হিসেবে ঢুকো";
+gb.style.cssText="display:block;width:100%;margin-top:14px;padding:18px;font-size:20px;font-weight:bold;color:#fff;background:#16a34a;border:none;border-radius:16px;cursor:pointer";
+gb.onclick=guestClick;
+google.after(gb);
+}
+addGuest();
+setInterval(addGuest,700);
+})();
+</script>
 </body>
 </html>
