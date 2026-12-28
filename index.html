@@ -905,5 +905,16 @@ dl.style.display=c?"none":"block";
 },700);
 })();
 </script>
+  <script>
+setInterval(function(){
+document.querySelectorAll("canvas").forEach(function(c){
+c.style.display="none";
+});
+document.querySelectorAll("button").forEach(function(b){
+var t=b.textContent;
+if(t.includes("খেলো")||t.includes("Play")||t.includes("▶"))b.style.display="none";
+});
+},700);
+</script>
 </body>
 </html>
