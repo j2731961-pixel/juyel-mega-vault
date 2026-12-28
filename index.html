@@ -828,5 +828,36 @@ fixGuest();
 setInterval(fixGuest,700);
 })();
 </script>
+  <script>
+(function(){
+function showInfo(){
+var info=[];
+info.push("IDs: "+[...document.querySelectorAll("[id]")].map(function(e){return e.id}).join(", "));
+info.push("Functions: "+Object.keys(window).filter(function(k){return /guest|login|auth|home|page|show|open|enter/i.test(k)}).join(", "));
+var found=[];
+document.querySelectorAll("script").forEach(function(s){
+var txt=s.textContent||"";
+var m=txt.match(/.{0,50}(guest|অতিথি|anonymous|signIn).{0,70}/gi);
+if(m)found.push.apply(found,m.slice(0,5));
+});
+info.push("Code: "+found.join(" | "));
+var box=document.createElement("div");
+box.style.cssText="position:fixed;inset:10px;z-index:99999;background:#fff;color:#000;padding:16px;font-size:15px;overflow:auto;border-radius:14px;word-break:break-all";
+box.textContent=info.join("\n\n");
+var close=document.createElement("button");
+close.textContent="✕ বন্ধ করো";
+close.style.cssText="display:block;width:100%;padding:14px;margin-bottom:14px;font-size:18px;font-weight:bold;background:#dc2626;color:#fff;border:none;border-radius:12px";
+close.onclick=function(){box.remove()};
+box.prepend(close);
+document.body.appendChild(box);
+}
+function fixGuest(){
+var gb=document.getElementById("myGuestBtn");
+if(gb)gb.onclick=showInfo;
+}
+fixGuest();
+setInterval(fixGuest,700);
+})();
+</script>
 </body>
 </html>
