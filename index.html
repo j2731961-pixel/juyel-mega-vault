@@ -955,5 +955,20 @@ if(s.position==="fixed"&&r.left<40&&r.bottom>innerHeight-90&&el.textContent.trim
 });
 },500);
 </script>
+  <script>
+setInterval(function(){
+function vis(id){var e=document.getElementById(id);return e&&e.offsetParent!==null}
+document.querySelectorAll("button").forEach(function(b){
+var t=b.textContent;
+if(t.includes("ব্যাটল রয়্যাল"))b.remove();
+if(t.includes("পিছনে যাও")){
+b.style.display=(vis("sectionPage")&&!vis("homePage")&&!vis("loginPage"))?"block":"none";
+}
+});
+document.querySelectorAll("div").forEach(function(d){
+if(d.textContent.includes("Upload করো")&&d.textContent.includes("Choose File")&&d.textContent.length<300)d.style.display="none";
+});
+},400);
+</script>
 </body>
 </html>
