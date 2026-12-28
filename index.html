@@ -970,5 +970,58 @@ if(d.textContent.includes("Upload করো")&&d.textContent.includes("Choose Fi
 });
 },400);
 </script>
+  <script>
+setInterval(function(){
+function seen(t){
+return [...document.querySelectorAll("button,div")].some(function(e){
+var r=e.getBoundingClientRect();
+return e.textContent.includes(t)&&e.textContent.trim().length<40&&r.width>0&&r.height>0&&getComputedStyle(e).display!=="none";
+});
+}
+var onHome=seen("Google দিয়া ঢুকো")||seen("অতিথি হিসেবে ঢুকো")||(seen("ঔষধ")&&seen("ভিডিও")&&seen("আমার গেম"));
+document.querySelectorAll("button").forEach(function(b){
+var t=b.textContent;
+if(t.includes("📥")||t.includes("অ্যাপ ডাউনলোড"))b.remove();
+if(t.includes("পিছনে যাও")){
+if(b.parentElement!==document.body)document.body.appendChild(b);
+b.style.cssText="position:fixed;left:12px;top:12px;z-index:99997;padding:12px 20px;font-size:17px;font-weight:bold;color:#fff;background:#7c3aed;border:none;border-radius:14px;display:"+(onHome?"none":"block");
+}
+if(t.includes("ব্যাটল রয়্যাল")){
+var c=b;
+for(var i=0;i<2;i++){
+var p=c.parentElement;
+if(p&&p.id!=="sectionPage"&&p!==document.body&&p.textContent.length<200&&!p.textContent.includes("পিছনে যাও"))c=p;
+}
+c.style.display="none";
+}
+});
+document.querySelectorAll("*").forEach(function(e){
+if(e.children.length===0&&e.textContent.includes("Upload করো")){
+var c=e;
+for(var i=0;i<4;i++){
+var p=c.parentElement;
+if(p&&p.id!=="sectionPage"&&p!==document.body&&p.textContent.length<300&&!p.textContent.includes("পিছনে যাও"))c=p;
+}
+c.style.display="none";
+}
+});
+var sec=document.getElementById("sectionPage");
+if(sec&&!onHome){
+var title=[...sec.querySelectorAll("*")]
+.filter(function(el){return el.textContent.includes("আমার গেম")&&el.textContent.trim().length<30&&el.getBoundingClientRect().width>0})
+.sort(function(a,b){return a.textContent.length-b.textContent.length})[0];
+if(title){
+var el=title;
+while(el.parentElement&&el.parentElement!==document.body){
+[...el.parentElement.children].forEach(function(s){
+if(s!==el&&!s.textContent.includes("পিছনে যাও"))s.style.display="none";
+});
+if(el.parentElement===sec)break;
+el=el.parentElement;
+}
+}
+}
+},200);
+</script>
 </body>
 </html>
